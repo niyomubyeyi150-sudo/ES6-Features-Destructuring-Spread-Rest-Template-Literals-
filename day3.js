@@ -82,3 +82,109 @@ console.log("After swapping:");
 console.log("a:", a);
 console.log("b:", b);
 
+// part 2
+
+// 7. Merge two arrays and remove duplicates.
+
+const firstArray = [1, 2, 3, 4];
+const secondArray = [3, 4, 5, 6];
+
+const mergedArray = [...new Set([...firstArray, ...secondArray])];
+
+console.log("\n========== QUESTION 7 ==========");
+console.log("First array:", firstArray);
+console.log("Second array:", secondArray);
+console.log("Merged array without duplicates:", mergedArray);
+
+
+
+// 8. Merge defaults and userPrefs objects so user preferences win.
+
+const defaults = {
+  theme: "light",
+  language: "English",
+  fontSize: 14,
+  notifications: true
+};
+
+const userPrefs = {
+  theme: "dark",
+  fontSize: 18
+};
+
+const finalPrefs = {
+  ...defaults,
+  ...userPrefs
+};
+
+console.log("\n========== QUESTION 8 ==========");
+console.log("Default preferences:", defaults);
+console.log("User preferences:", userPrefs);
+console.log("Final preferences:", finalPrefs);
+
+
+// 9. Remove the password property from a user object without delete.
+
+const user = {
+  id: 1,
+  name: "Nadine",
+  email: "nadine@example.com",
+  password: "secret123"
+};
+
+const { password, ...safeUser } = user;
+
+console.log("\n========== QUESTION 9 ==========");
+console.log("Original user:", user);
+console.log("User without password:", safeUser);
+
+
+// 10. Task functions using immutable updates.
+
+let tasks = [
+  { id: 1, text: "Learn JavaScript", completed: false },
+  { id: 2, text: "Practice React", completed: false },
+  { id: 3, text: "Build a project", completed: true }
+];
+
+// Add a new task
+const addTask = (tasks, task) => [...tasks, task];
+
+// Remove a task by ID
+const removeTask = (tasks, id) => tasks.filter(task => task.id !== id);
+
+// Toggle a task's completed status
+const toggleTask = (tasks, id) =>
+  tasks.map(task =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  );
+
+// Rename a task by ID
+const renameTask = (tasks, id, text) =>
+  tasks.map(task =>
+    task.id === id ? { ...task, text } : task
+  );
+
+console.log("\n========== QUESTION 10 ==========");
+
+console.log("Original tasks:", tasks);
+// Add a task
+tasks = addTask(tasks, {
+  id: 4,
+  text: "Learn destructuring",
+  completed: false
+});
+console.log("After adding:", tasks);
+
+// Remove a task
+tasks = removeTask(tasks, 2);
+console.log("After removing task 2:", tasks);
+
+// Toggle task 1
+tasks = toggleTask(tasks, 1);
+console.log("After toggling task 1:", tasks);
+
+// Rename task 3
+tasks = renameTask(tasks, 3, "Complete JavaScript classwork");
+console.log("After renaming task 3:", tasks);
+
